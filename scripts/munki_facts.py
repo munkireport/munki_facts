@@ -1,4 +1,4 @@
-#!/usr/local/munkireport/munkireport-python2
+#!/usr/local/munkireport/munkireport-python3
 """
 munki_facts for munkireport
 """
@@ -23,15 +23,16 @@ def gather_facts(path):
     dict of strings less than 256 characters.
     """
     try:
-        plist = plistlib.readPlist(path)
+         with open(path, 'rb') as fp:
+            plist = plistlib.load(fp)
     except:
-        print 'Could not find ManagedInstallReport.plist'
+        print('Could not find ManagedInstallReport.plist')
         return {}
 
     facts = {}
 
     if plist.get('Conditions'):
-        for key, value in plist['Conditions'].iteritems():
+        for key, value in plist['Conditions'].items():
             if key == 'date':
                 continue
                 key = key[:65535]
@@ -40,7 +41,7 @@ def gather_facts(path):
             else:
                 facts[key] = str(value)[:65535]
     else:
-        print 'No facts found.'
+        print('No facts found.')
 
     return facts
 
@@ -48,16 +49,12 @@ def gather_facts(path):
 def main():
     """Main"""
 
-    # Set the encodingreload(sys)
-    reload(sys)
-    sys.setdefaultencoding('utf8')
-
     managed_install_dir = CoreFoundation.CFPreferencesCopyAppValue( "ManagedInstallDir", "ManagedInstalls")
     managed_install_dir = managed_install_dir or '/Library/Managed Installs'
     managed_install_report = managed_install_dir + '/ManagedInstallReport.plist'
 
     if not os.path.exists(managed_install_report):
-        print "%s is missing." % managed_install_report
+        print("%s is missing." % managed_install_report)
         facts_report = {}
     else:
         facts_report = gather_facts(managed_install_report)
@@ -65,7 +62,11 @@ def main():
     # Write munkiinfo report to cache
     cache_dir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cache_dir, 'munki_facts.plist')
-    plistlib.writePlist(facts_report, output_plist)
+    try:
+        plistlib.writePlist(facts_report, output_plist)
+    except:
+        with open(output_plist, 'wb') as fp:
+            plistlib.dump(facts_report, fp, fmt=plistlib.FMT_XML)
 
 if __name__ == '__main__':
     main()
