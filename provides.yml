@@ -1,4 +1,3 @@
-icon: fa-hashtag
 client_tabs:
     munki_facts:
         view: client_munki_facts_tab
