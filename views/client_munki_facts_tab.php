@@ -1,4 +1,15 @@
-<h2 data-i18n="munki_facts.client_tab"></h2>
+
+<div id="lister" style="font-size: large; float: right;">
+    <a href="/show/listing/munki_facts/munki_facts" title="List">
+        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
+    </a>
+</div>
+<div id="report_btn" style="font-size: large; float: right;">
+    <a href="/show/report/munki_facts/munki_facts" title="Report">
+        <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
+    </a>
+</div>
+<h2><i class="fa fa-hashtag"></i> <span data-i18n="munki_facts.client_tab"></span></h2>
   
 <div id="munki_facts-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
   

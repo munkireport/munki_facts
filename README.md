@@ -8,10 +8,10 @@ The results of these scripts are stored in the 'Conditions' dictionary in `/Libr
 
 Both keys and values are truncated to 65,535 characters.
 
-The following information is stored in the munki_facts table:
+## Table Schema
 
-* serial_number
-* condition_key
-* condition_value
+* serial_number - VARCHAR(255) - Machine serial number
+* fact_key - VARCHAR(255) - Condition / fact key
+* fact_value - TEXT - Condition / fact value
 
 This module is mostly based on work by clburlison, erikng, bochoven and more.

@@ -7,3 +7,4 @@ listing_link: /show/listing/munki_facts/munki_facts
 search_key: label
 badge: count
 i18n_empty_result: no_data
+i18n_tooltip: munki_facts.tooltips.munki_facts

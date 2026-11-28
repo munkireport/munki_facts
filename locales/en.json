@@ -4,5 +4,8 @@
   "listing": "Munki Facts",
   "reporttitle": "Munki Facts",
   "value": "Value",
-  "not_found": "No Munki Fact Data Found!"
+  "not_found": "No Munki Fact Data Found!",
+  "tooltips": {
+    "munki_facts": "Collected Munki facts and how many clients report each."
+  }
 }
