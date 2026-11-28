@@ -1,4 +1,5 @@
-<h2 data-i18n="munki_facts.client_tab"></h2>
+
+<h2><span data-i18n="munki_facts.client_tab"></span></h2>
   
 <div id="munki_facts-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
   

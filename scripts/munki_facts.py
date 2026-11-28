@@ -45,7 +45,6 @@ def gather_facts(path):
 
     return facts
 
-
 def main():
     """Main"""
 
@@ -60,13 +59,11 @@ def main():
         facts_report = gather_facts(managed_install_report)
 
     # Write munkiinfo report to cache
+
     cache_dir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cache_dir, 'munki_facts.plist')
-    try:
-        plistlib.writePlist(facts_report, output_plist)
-    except:
-        with open(output_plist, 'wb') as fp:
-            plistlib.dump(facts_report, fp, fmt=plistlib.FMT_XML)
+    with open(output_plist, 'wb') as fp:
+        plistlib.dump(facts_report, fp, fmt=plistlib.FMT_XML)
 
 if __name__ == '__main__':
     main()
